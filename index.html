@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 AI Prompt Templates</title>
+    <style>
+        :root {
+            --bg-primary: #131313;
+            --bg-secondary: #1e1e1e;
+            --bg-tertiary: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #e0e0e0;
+            --text-muted: #b0b0b0;
+            --accent-primary: #00ff9d;
+            --accent-secondary: #00cc03;
+            --border-color: #404040;
+            --shadow-color: rgba(0, 255, 157, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --placeholder-color: #808080;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .prompt-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .prompt-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: var(--transition);
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prompt-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .prompt-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 255, 157, 0.15);
+            border-color: var(--accent-primary);
+        }
+
+        .prompt-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .prompt-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .prompt-title::before {
+            content: '✨';
+            font-size: 1.2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            resize: vertical;
+            min-height: 48px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--shadow-color);
+            transform: translateY(-1px);
+        }
+
+        .input-field::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea.input-field {
+            min-height: 80px;
+            font-family: inherit;
+        }
+
+        .output-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .output-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: var(--bg-primary);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 255, 157, 0.3);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .copy-btn.copied {
+            background: var(--accent-secondary);
+        }
+
+        .output-text {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+            line-height: 1.6;
+            word-wrap: break-word;
+            min-height: 100px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .output-text:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .placeholder-highlight {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            background-color: rgba(0, 255, 157, 0.1);
+            background-image: none;
+            color: var(--accent-primary);
+        }
+
+        .template-text {
+            color: var(--text-secondary);
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .pulse {
+            animation: pulse 0.3s ease-out;
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .prompt-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .prompt-card {
+                padding: 1.5rem;
+            }
+
+            .prompt-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .prompt-card {
+                padding: 1.25rem;
+            }
+
+            .input-field {
+                padding: 0.875rem;
+            }
+
+            .output-text {
+                padding: 1.25rem;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .copy-btn {
+                min-height: 52px;
+                padding: 0.75rem 1.25rem;
+            }
+
+            .input-field {
+                min-height: 52px;
+                padding: 1.125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>AI Prompt Templates</h1>
+            <p>Create professional, customizable AI prompts with dynamic variables for any situation</p>
+        </header>
+
+        <section class="prompt-grid">
+            <!-- Email Response Prompt -->
+            <article class="prompt-card">
+                <h2 class="prompt-title">Email Response Generator</h2>
+                
+                <div class="input-group">
+                    <label class="input-label" for="email-content">Original Email Content</label>
+                    <textarea 
+                        id="email-content" 
+                        class="input-field" 
+                        placeholder="Paste the email you need to respond to here..."
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="response-message">Your Response Message</label>
+                    <textarea 
+                        id="response-message" 
+                        class="input-field" 
+                        placeholder="What do you want to communicate in your response?"
+                        rows="3"
+                    ></textarea>
+                </div>
+
+                <div class="output-section">
+                    <div class="output-label">
+                        <span>Generated Prompt:</span>
+                        <button class="copy-btn" data-target="email-output" aria-label="Copy email prompt">
+                            📋 Copy
+                        </button>
+                    </div>
+                    <div id="email-output" class="output-text template-text">
+                        Please write a friendly, semi-formal response to this email: <span class="placeholder-highlight">[User-Entered Variable 1]</span>. - The reply should communicate, in a friendly semi-formal tone, the following message: <span class="placeholder-highlight">[User-Entered Variable 2]</span>.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Content Creation Prompt -->
+            <article class="prompt-card">
+                <h2 class="prompt-title">Content Creation Assistant</h2>
+                
+                <div class="input-group">
+                    <label class="input-label" for="content-topic">Content Topic/Subject</label>
+                    <input 
+                        type="text" 
+                        id="content-topic" 
+                        class="input-field" 
+                        placeholder="e.g., Social Media Strategy, Product Launch, etc."
+                    />
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="content-style">Writing Style/Tone</label>
+                    <input 
+                        type="text" 
+                        id="content-style" 
+                        class="input-field" 
+                        placeholder="e.g., Professional, Casual, Persuasive, Educational"
+                    />
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="content-length">Content Length</label>
+                    <input 
+                        type="text" 
+                        id="content-length" 
+                        class="input-field" 
+                        placeholder="e.g., 500 words, 3 paragraphs, brief summary"
+                    />
+                </div>
+
+                <div class="output-section">
+                    <div class="output-label">
+                        <span>Generated Prompt:</span>
+                        <button class="copy-btn" data-target="content-output" aria-label="Copy content prompt">
+                            📋 Copy
+                        </button>
+                    </div>
+                    <div id="content-output" class="output-text template-text">
+                        Please create content about <span class="placeholder-highlight">[Content Topic]</span> in a <span class="placeholder-highlight">[Writing Style]</span> tone with approximately <span class="placeholder-highlight">[Content Length]</span>. Make sure the content is engaging, well-structured, and appropriate for the target audience.
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <footer class="footer">
+            <p>Built with ❤️ for efficient AI prompt generation • Ready to customize and expand</p>
+        </footer>
+    </main>
+
+    <script>
+        // Template storage for reference
+        const templates = {
+            email: "Please write a friendly, semi-formal response to this email: [User-Entered Variable 1]. - The reply should communicate, in a friendly semi-formal tone, the following message: [User-Entered Variable 2].",
+            content: "Please create content about [Content Topic] in a [Writing Style] tone with approximately [Content Length]. Make sure the content is engaging, well-structured, and appropriate for the target audience."
+        };
+
+        // Real-time prompt generation
+        function updateEmailPrompt() {
+            const emailContent = document.getElementById('email-content').value.trim();
+            const responseMessage = document.getElementById('response-message').value.trim();
+            const output = document.getElementById('email-output');
+
+            if (emailContent || responseMessage) {
+                // Create the prompt with user inputs or placeholders
+                const emailVar = emailContent || '<span class="placeholder-highlight">[User-Entered Variable 1]</span>';
+                const messageVar = responseMessage || '<span class="placeholder-highlight">[User-Entered Variable 2]</span>';
+                
+                const prompt = `Please write a friendly, semi-formal response to this email: ${emailVar}. - The reply should communicate, in a friendly semi-formal tone, the following message: ${messageVar}.`;
+                
+                output.innerHTML = prompt;
+                output.className = 'output-text';
+            } else {
+                // Show template when no input
+                output.innerHTML = 'Please write a friendly, semi-formal response to this email: <span class="placeholder-highlight">[User-Entered Variable 1]</span>. - The reply should communicate, in a friendly semi-formal tone, the following message: <span class="placeholder-highlight">[User-Entered Variable 2]</span>.';
+                output.className = 'output-text template-text';
+            }
+        }
+
+        function updateContentPrompt() {
+            const topic = document.getElementById('content-topic').value.trim();
+            const style = document.getElementById('content-style').value.trim();
+            const length = document.getElementById('content-length').value.trim();
+            const output = document.getElementById('content-output');
+
+            if (topic || style || length) {
+                // Create the prompt with user inputs or placeholders
+                const topicVar = topic || '<span class="placeholder-highlight">[Content Topic]</span>';
+                const styleVar = style || '<span class="placeholder-highlight">[Writing Style]</span>';
+                const lengthVar = length || '<span class="placeholder-highlight">[Content Length]</span>';
+                
+                const prompt = `Please create content about ${topicVar} in a ${styleVar} tone with approximately ${lengthVar}. Make sure the content is engaging, well-structured, and appropriate for the target audience.`;
+                
+                output.innerHTML = prompt;
+                output.className = 'output-text';
+            } else {
+                // Show template when no input
+                output.innerHTML = 'Please create content about <span class="placeholder-highlight">[Content Topic]</span> in a <span class="placeholder-highlight">[Writing Style]</span> tone with approximately <span class="placeholder-highlight">[Content Length]</span>. Make sure the content is engaging, well-structured, and appropriate for the target audience.';
+                output.className = 'output-text template-text';
+            }
+        }
+
+        // Copy to clipboard functionality
+        function copyToClipboard(text, button) {
+            // Clean the text by removing HTML tags and getting just the text content
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = text;
+            const cleanText = tempDiv.textContent || tempDiv.innerText || '';
+            
+            navigator.clipboard.writeText(cleanText).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '✅ Copied!';
+                button.classList.add('copied', 'pulse');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('copied', 'pulse');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = cleanText;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                const originalText = button.innerHTML;
+                button.innerHTML = '✅ Copied!';
+                button.classList.add('copied', 'pulse');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('copied', 'pulse');
+                }, 2000);
+            });
+        }
+
+        // Event listeners for real-time updates
+        document.getElementById('email-content').addEventListener('input', updateEmailPrompt);
+        document.getElementById('response-message').addEventListener('input', updateEmailPrompt);
+        
+        document.getElementById('content-topic').addEventListener('input', updateContentPrompt);
+        document.getElementById('content-style').addEventListener('input', updateContentPrompt);
+        document.getElementById('content-length').addEventListener('input', updateContentPrompt);
+
+        // Copy button event listeners
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const targetId = button.getAttribute('data-target');
+                const targetElement = document.getElementById(targetId);
+                const textToCopy = targetElement.innerHTML;
+                
+                copyToClipboard(textToCopy, button);
+            });
+        });
+
+        // Enhanced touch support for mobile devices
+        if ('ontouchstart' in window) {
+            document.querySelectorAll('.input-field').forEach(field => {
+                field.addEventListener('touchstart', () => {
+                    field.style.transform = 'translateY(-1px)';
+                });
+                
+                field.addEventListener('touchend', () => {
+                    field.style.transform = 'translateY(0)';
+                });
+            });
+        }
+
+        // Add smooth scroll behavior and performance optimizations
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        // Intersection Observer for performance (animate cards when they come into view)
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationDelay = '0s';
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.prompt-card').forEach(card => {
+                card.style.animationPlayState = 'paused';
+                observer.observe(card);
+            });
+        }
+    </script>
+</body>
+</html>
